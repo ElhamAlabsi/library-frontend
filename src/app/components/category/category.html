@@ -1,0 +1,57 @@
+<div class="container">
+  <h2>Category Management</h2>
+
+  <!-- Loading indicator -->
+  <div *ngIf="isLoading" class="loading">Loading categories...</div>
+
+  <!-- Error message -->
+  <div *ngIf="errorMessage" class="error">{{ errorMessage }}</div>
+
+  <!-- Categories Table -->
+  <div class="categories-section">
+    <h3>Categories List</h3>
+    <div *ngIf="categories.length === 0 && !isLoading" class="no-data">No categories found</div>
+
+    <table *ngIf="categories.length > 0" class="categories-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let category of categories; trackBy: trackByCategoryId">
+          <td>{{ category.id }}</td>
+          <td>{{ category.name }}</td>
+          <td>
+            <button (click)="editCategory(category)" class="btn btn-edit">Edit</button>
+            <button (click)="deleteCategory(category.id)" class="btn btn-delete">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Add/Edit Form -->
+  <div class="form-section">
+    <h3>{{ editCategoryId ? 'Edit Category' : 'Add New Category' }}</h3>
+
+    <form class="category-form" (ngSubmit)="editCategoryId ? updateCategory() : addCategory()">
+      <div class="form-group">
+        <label for="categoryName">Category Name *</label>
+        <input id="categoryName" type="text" [(ngModel)]="categoryForm.name" name="categoryName"
+          placeholder="Enter category name" required maxlength="100" />
+      </div>
+
+      <div class="form-buttons">
+        <button type="submit" class="btn btn-primary">
+          {{ editCategoryId ? 'Update Category' : 'Add Category' }}
+        </button>
+        <button *ngIf="editCategoryId" type="button" (click)="cancelEdit()" class="btn btn-secondary">
+          Cancel
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

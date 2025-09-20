@@ -1,0 +1,91 @@
+<div class="container">
+  <h2>Library Management System</h2>
+
+  <!-- Loading indicator -->
+  <div *ngIf="isLoading" class="loading">Loading...</div>
+
+  <!-- Error message -->
+  <div *ngIf="errorMessage" class="error">{{ errorMessage }}</div>
+
+  <!-- Books Table -->
+  <div class="books-section">
+    <h3>Books List</h3>
+    <div *ngIf="books.length === 0 && !isLoading" class="no-data">No books found</div>
+
+    <table *ngIf="books.length > 0" class="books-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Title</th>
+          <th>Author</th>
+          <th>Year</th>
+          <th>Categories</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let book of books">
+          <td>{{ book.id }}</td>
+          <td>{{ book.title }}</td>
+          <td>{{ book.author }}</td>
+          <td>{{ book.year }}</td>
+          <td>
+            <span *ngFor="let category of book.categories; let last = last" class="category-tag">
+              {{ category.name }}<span *ngIf="!last">, </span>
+            </span>
+            <span *ngIf="book.categories.length === 0" class="no-categories">No categories</span>
+          </td>
+          <td>
+            <button (click)="editBook(book)" class="btn btn-edit">Edit</button>
+            <button (click)="deleteBook(book.id)" class="btn btn-delete">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Add/Edit Form -->
+  <div class="form-section">
+    <h3>{{ editBookId ? 'Edit Book' : 'Add New Book' }}</h3>
+
+    <form class="book-form" (ngSubmit)="editBookId ? updateBook() : addBook()">
+      <div class="form-group">
+        <label for="title">Title *</label>
+        <input id="title" type="text" [(ngModel)]="bookForm.title" name="title" placeholder="Enter book title"
+          required />
+      </div>
+
+      <div class="form-group">
+        <label for="author">Author *</label>
+        <input id="author" type="text" [(ngModel)]="bookForm.author" name="author" placeholder="Enter author name"
+          required />
+      </div>
+
+      <div class="form-group">
+        <label for="year">Year *</label>
+        <input id="year" type="number" [(ngModel)]="bookForm.year" name="year" placeholder="Enter publication year"
+          [min]="1000" [max]="2030" required />
+      </div>
+
+      <div class="form-group">
+        <label>Categories</label>
+        <div class="categories-checkboxes" *ngIf="categories.length > 0">
+          <label *ngFor="let category of categories" class="checkbox-label">
+            <input type="checkbox" [checked]="isCategorySelected(category.id)" (change)="toggleCategory(category.id)" />
+            {{ category.name }}
+          </label>
+        </div>
+        <div *ngIf="categories.length === 0" class="no-categories">No categories available</div>
+      </div>
+
+      <div class="form-buttons">
+        <button type="submit" class="btn btn-primary">
+          {{ editBookId ? 'Update Book' : 'Add Book' }}
+        </button>
+        <button *ngIf="editBookId" type="button" (click)="cancelEdit()" class="btn btn-secondary">
+          Cancel
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

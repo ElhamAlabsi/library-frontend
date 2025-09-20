@@ -1,59 +1,65 @@
-# LibraryFrontend
+# Library Frontend
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.3.1.
+An Angular application for managing **Books & Categories**, connected to the Library Backend API.
 
-## Development server
 
-To start a local development server, run:
 
-```bash
-ng serve
-```
+## Requirements
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+* Node.js (v18 or later)
+* Angular CLI (v16 or later)
 
-## Code scaffolding
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Getting Started
 
-```bash
-ng generate component component-name
-```
+1. Clone the repository:
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+   ```bash
+   git clone https://github.com/USERNAME/library-frontend.git
+   cd library-frontend
+   ```
 
-```bash
-ng generate --help
-```
+2. Install dependencies:
 
-## Building
+   ```bash
+   npm install
+   ```
 
-To build the project run:
+3. Update the API URL in your service files (e.g., `book.service.ts`, `category.service.ts`) to match your backend:
 
-```bash
-ng build
-```
+   ```ts
+   private apiUrl = 'http://localhost:5157/api/books';
+   ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+4. Run the application:
 
-## Running unit tests
+   ```bash
+   ng serve
+   ```
 
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+   Open [http://localhost:4200](http://localhost:4200) in your browser.
 
-```bash
-ng test
-```
 
-## Running end-to-end tests
 
-For end-to-end (e2e) testing, run:
+## Features
 
-```bash
-ng e2e
-```
+* View all books with categories
+* Add, edit, and delete books
+* Add and delete categories
+* Prevent deleting a category if it has associated books
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
 
-## Additional Resources
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+## Tech Stack
+
+* Angular 16+
+* TypeScript
+* Bootstrap / Tailwind (depending on your UI setup)
+* HttpClient for API calls
+
+---
+
+## Notes
+
+* Ensure the backend is running before using the frontend.
+* API base URL can be configured in `environment.ts`.
